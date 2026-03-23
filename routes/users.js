@@ -9,9 +9,6 @@ let { checkLogin, checkRole } = require('../utils/authHandler.js')
 let userModel = require("../schemas/users");
 const { default: mongoose } = require("mongoose");
 //- Strong password
-const { uploadExcel } = require('../utils/uploadHandler');
-
-router.post("/import", uploadExcel.single('file'), userController.importUsers);
 
 router.get("/", checkLogin,
   checkRole("ADMIN", "MODERATOR"), async function (req, res, next) {
